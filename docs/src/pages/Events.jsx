@@ -76,6 +76,10 @@ async function fetchUpcomingEvents(sport) {
         <h1 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-4xl mb-8 text-center">
           Upcoming Events 
         </h1>
+
+        {upcomingEvents.length> 0 ? <p className="flex text-center justify-center font-semibold mb-4">
+        </p>:<p className="flex text-center justify-center font-semibold mb-4">No Games to Show</p>}
+
         <div className="flex items-center justify-center mb-4">
 
           <select
