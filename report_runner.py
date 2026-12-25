@@ -1,5 +1,6 @@
 import json
 import os
+import sys
 import time
 import pandas as pd
 import numpy as np
@@ -8,7 +9,7 @@ import datetime
 from scipy.stats import gamma
 
 from src.consts import ESPNSportTypes, ELO_HYPERPARAMETERS, START_SEASONS
-from src.utils import get_dataframe, find_year_for_season, df_rename_fold
+from src.utils import get_dataframe, find_year_for_season, df_rename_fold, stale_since
 from src.sport import ESPNSport
 from sklearn.metrics import brier_score_loss, log_loss, accuracy_score, precision_score, recall_score, f1_score, roc_auc_score, mean_squared_error, mean_absolute_error, mean_absolute_percentage_error, r2_score
 
@@ -473,6 +474,26 @@ def run_reports_for_sport(elo_root_path: str, report_root_path: str, sport: ESPN
             json.dump(data, json_file, indent=2)
 
 
+def stale_since_for_sport(event_root_path: str, sport: ESPNSportTypes, now: datetime.datetime):
+    current = find_year_for_season(sport)
+    # the season can roll over before its first file exists, so look one back
+    # shortcut: a new season that never downloads at all goes unnoticed; check the calendar if that happens
+    for season in (current, current - 1):
+        path = f'{event_root_path}/{sport.value}/{season}.parquet'
+        if os.path.exists(path):
+            return stale_since(get_dataframe(path), now)
+    return now
+
+
+def newest_result_for_sport(event_root_path: str, sport: ESPNSportTypes):
+    current = find_year_for_season(sport)
+    for season in (current, current - 1):
+        df = get_dataframe(f'{event_root_path}/{sport.value}/{season}.parquet')
+        if not df.empty and (df.is_finished == 1).any():
+            return pd.to_datetime(df.loc[df.is_finished == 1, 'datetime'], utc=True).max().tz_localize(None)
+    return None
+
+
 def main():
     """
     Main function to run Elo calculations for specified sports.
@@ -509,6 +530,19 @@ def main():
     print('')
     print(f'Pump took {duration} sec')
     print('-' * 110)
+
+    # The other runners only print their errors, so this is where a broken run turns red.
+    now = datetime.datetime.utcnow()
+    stale = [f'{sport.value}: no result for games on {since:%Y-%m-%d}'
+             for sport in sports
+             if (since := stale_since_for_sport('./data/events', sport, now)) is not None]
+    # per sport, a feed that stops listing games looks like an off-season; all sports at once never is
+    newest = max(filter(None, (newest_result_for_sport('./data/events', sport) for sport in sports)), default=None)
+    if newest is None or newest < now - datetime.timedelta(days=4):
+        stale.append(f'all sports: newest result is from {newest}')
+    failed = [sport.value for sport, report in status_reports.items() if not report['status']]
+    if stale or failed:
+        sys.exit('STALE OR FAILED DATA\n' + '\n'.join(stale + [f'{sport}: report failed' for sport in failed]))
 
 
 if __name__ == "__main__":
