@@ -213,3 +213,16 @@ def find_year_for_season(league: ESPNSportTypes, date: datetime.datetime = None)
         return today.year - 1
     else:
         return today.year
+
+
+def stale_since(df, now, max_age_days=4):
+    """
+    Date of the newest game that should have a result by now but does not, else None.
+    Only the newest is checked, so one old postponed game does not count and neither does an off-season.
+    """
+    when = pd.to_datetime(df['datetime'], utc=True).dt.tz_localize(None)
+    due = df.assign(datetime=when).loc[when < now - datetime.timedelta(days=max_age_days)]
+    if due.empty:
+        return None
+    newest = due.loc[due.datetime == due.datetime.max()]
+    return None if (newest.is_finished == 1).any() else newest.datetime.iloc[0]
