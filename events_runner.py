@@ -122,8 +122,12 @@ def run_events_for_sport(root_path: str, sport: ESPNSportTypes, espn_events_api:
 
         df = df.loc[((df.away_team_id.isin(team_ids)) & (df.home_team_id.isin(team_ids)))].copy()
 
+        # ESPN renames teams, which changes str_event_id; a refetched game replaces its old row by id
+        if not fs_df.empty and not df.empty:
+            fs_df = fs_df.loc[~fs_df.id.isin(df.id)]
         df = pd.concat([fs_df, df], ignore_index=True).drop_duplicates(['str_event_id'], keep='last')
-        df = df.sort_values(['datetime'])
+        # stable: ratings depend on the order of games that start at the same time
+        df = df.sort_values(['datetime'], kind='stable')
 
         if season != seasons[-1]:
             df = df.loc[((df.home_team_score.notnull()) & (df.away_team_score.notnull()))].copy()

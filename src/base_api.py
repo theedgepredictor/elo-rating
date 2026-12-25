@@ -77,4 +77,4 @@ class ESPNBaseAPI:
                 raise e
             time.sleep(5)
             print(f'URL error for {url}')
-            self.api_request(url, retry_count=retry_count + 1)
+            return self.api_request(url, retry_count=retry_count + 1)
