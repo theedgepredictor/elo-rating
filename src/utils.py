@@ -226,3 +226,20 @@ def stale_since(df, now, max_age_days=4):
         return None
     newest = due.loc[due.datetime == due.datetime.max()]
     return None if (newest.is_finished == 1).any() else newest.datetime.iloc[0]
+
+
+def merge_events(kept, fresh, stored):
+    """
+    Lay refetched games over the kept ones. Ratings depend on the order of games that start
+    at the same time, so games already stored keep their order.
+    """
+    # ESPN renames teams, which changes str_event_id; a refetched game replaces its old row by id
+    if not kept.empty and not fresh.empty:
+        kept = kept.loc[~kept.id.isin(fresh.id)]
+    df = pd.concat([kept, fresh], ignore_index=True).drop_duplicates(['str_event_id'], keep='last')
+    if stored.empty:
+        return df.sort_values(['datetime'], kind='stable')
+    by_name = dict(zip(stored.str_event_id, range(len(stored))))
+    by_id = dict(zip(stored.id, range(len(stored))))
+    position = df.str_event_id.map(by_name).fillna(df.id.map(by_id))
+    return df.loc[df.assign(position=position).sort_values(['datetime', 'position'], kind='stable').index]

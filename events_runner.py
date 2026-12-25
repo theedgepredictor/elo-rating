@@ -3,7 +3,7 @@ import time
 import pandas as pd
 import datetime
 from src.consts import ESPNSportTypes, SEASON_GROUPS
-from src.utils import create_dataframe, put_dataframe, get_dataframe, get_seasons_to_update, known_missed_date
+from src.utils import create_dataframe, put_dataframe, get_dataframe, get_seasons_to_update, known_missed_date, merge_events
 from src.sport import ESPNSport
 from src.event import ESPNEventsAPI
 
@@ -75,6 +75,7 @@ def run_events_for_sport(root_path: str, sport: ESPNSportTypes, espn_events_api:
         end_date = espn_sport_obj.end_date.strftime('%Y%m%d')
 
         fs_df = get_dataframe(f'{root_path}/{sport.value}/{season}.parquet')
+        stored = fs_df
         # If the file does not exist refresh else update the dataset with the new data
         if fs_df.shape[0] == 0:
             fs_df = pd.DataFrame()
@@ -122,12 +123,7 @@ def run_events_for_sport(root_path: str, sport: ESPNSportTypes, espn_events_api:
 
         df = df.loc[((df.away_team_id.isin(team_ids)) & (df.home_team_id.isin(team_ids)))].copy()
 
-        # ESPN renames teams, which changes str_event_id; a refetched game replaces its old row by id
-        if not fs_df.empty and not df.empty:
-            fs_df = fs_df.loc[~fs_df.id.isin(df.id)]
-        df = pd.concat([fs_df, df], ignore_index=True).drop_duplicates(['str_event_id'], keep='last')
-        # stable: ratings depend on the order of games that start at the same time
-        df = df.sort_values(['datetime'], kind='stable')
+        df = merge_events(fs_df, df, stored)
 
         if season != seasons[-1]:
             df = df.loc[((df.home_team_score.notnull()) & (df.away_team_score.notnull()))].copy()
