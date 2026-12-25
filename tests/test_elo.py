@@ -3,7 +3,7 @@ import unittest
 import pandas as pd
 
 from src.elo import EloRunner
-from src.utils import stale_since
+from src.utils import merge_events, stale_since
 
 
 def games(*scores):
@@ -21,6 +21,14 @@ class RatingUpdate(unittest.TestCase):
         self.assertAlmostEqual(first.home_elo_post, 1520.794415, places=5)
         self.assertAlmostEqual(first.away_elo_post, 1479.205585, places=5)
         self.assertEqual(second.home_elo_pre, first.home_elo_post)
+
+
+class Merge(unittest.TestCase):
+    def test_refetched_game_keeps_its_place_and_replaces_its_renamed_row(self):
+        row = lambda i, name: {'id': i, 'str_event_id': name, 'datetime': pd.Timestamp('2026-01-01')}
+        stored = pd.DataFrame([row(1, 'old_name'), row(2, 'b')])
+        out = merge_events(stored, pd.DataFrame([row(1, 'new_name')]), stored)
+        self.assertEqual(list(out.str_event_id), ['new_name', 'b'])
 
 
 class Staleness(unittest.TestCase):

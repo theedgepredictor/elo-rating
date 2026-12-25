@@ -485,6 +485,15 @@ def stale_since_for_sport(event_root_path: str, sport: ESPNSportTypes, now: date
     return now
 
 
+def newest_result_for_sport(event_root_path: str, sport: ESPNSportTypes):
+    current = find_year_for_season(sport)
+    for season in (current, current - 1):
+        df = get_dataframe(f'{event_root_path}/{sport.value}/{season}.parquet')
+        if not df.empty and (df.is_finished == 1).any():
+            return pd.to_datetime(df.loc[df.is_finished == 1, 'datetime'], utc=True).max().tz_localize(None)
+    return None
+
+
 def main():
     """
     Main function to run Elo calculations for specified sports.
@@ -527,6 +536,10 @@ def main():
     stale = [f'{sport.value}: no result for games on {since:%Y-%m-%d}'
              for sport in sports
              if (since := stale_since_for_sport('./data/events', sport, now)) is not None]
+    # per sport, a feed that stops listing games looks like an off-season; all sports at once never is
+    newest = max(filter(None, (newest_result_for_sport('./data/events', sport) for sport in sports)), default=None)
+    if newest is None or newest < now - datetime.timedelta(days=4):
+        stale.append(f'all sports: newest result is from {newest}')
     failed = [sport.value for sport, report in status_reports.items() if not report['status']]
     if stale or failed:
         sys.exit('STALE OR FAILED DATA\n' + '\n'.join(stale + [f'{sport}: report failed' for sport in failed]))
