@@ -1619,7 +1619,7 @@
     },
     {
       "id": 401932056,
-      "datetime": "2026-12-31T05:00:00.000Z",
+      "datetime": "2026-12-31T18:00:00.000Z",
       "neutral_site": 0,
       "is_postseason": 0,
       "home_team_name": "howard",
@@ -1954,27 +1954,6 @@
       "season": 2027
     },
     {
-      "id": 401927752,
-      "datetime": "2026-12-31T23:00:00.000Z",
-      "neutral_site": 0,
-      "is_postseason": 0,
-      "home_team_name": "fau",
-      "home_team_id": 2226,
-      "away_team_name": "charlotte",
-      "away_team_id": 2429,
-      "home_elo_pre": 1591.7020532901,
-      "away_elo_pre": 1728.9777598852,
-      "elo_diff": -37.2757065951,
-      "elo_spread": 1.2425235532,
-      "home_elo_prob": 0.4732036719,
-      "away_elo_prob": 0.5267963281,
-      "home_elo_post": 1582.0260057015,
-      "away_elo_post": 1738.6538074738,
-      "tournament_id": null,
-      "str_event_id": "20261231_fau_charlotte",
-      "season": 2027
-    },
-    {
       "id": 401905605,
       "datetime": "2026-12-31T23:00:00.000Z",
       "neutral_site": 0,
@@ -1993,6 +1972,48 @@
       "away_elo_post": 1710.0588540288,
       "tournament_id": null,
       "str_event_id": "20261231_kennesawstate_westernky",
+      "season": 2027
+    },
+    {
+      "id": 401917388,
+      "datetime": "2026-12-31T23:00:00.000Z",
+      "neutral_site": 0,
+      "is_postseason": 0,
+      "home_team_name": "longbeachstate",
+      "home_team_id": 299,
+      "away_team_name": "ucirvine",
+      "away_team_id": 300,
+      "home_elo_pre": 1355.4002102504,
+      "away_elo_pre": 1757.6859783095,
+      "elo_diff": -302.2857680591,
+      "elo_spread": 10.0761922686,
+      "home_elo_prob": 0.2952442354,
+      "away_elo_prob": 0.7047557646,
+      "home_elo_post": 1350.0024459386,
+      "away_elo_post": 1763.0837426212,
+      "tournament_id": null,
+      "str_event_id": "20261231_longbeachstate_ucirvine",
+      "season": 2027
+    },
+    {
+      "id": 401927752,
+      "datetime": "2026-12-31T23:00:00.000Z",
+      "neutral_site": 0,
+      "is_postseason": 0,
+      "home_team_name": "fau",
+      "home_team_id": 2226,
+      "away_team_name": "charlotte",
+      "away_team_id": 2429,
+      "home_elo_pre": 1591.7020532901,
+      "away_elo_pre": 1728.9777598852,
+      "elo_diff": -37.2757065951,
+      "elo_spread": 1.2425235532,
+      "home_elo_prob": 0.4732036719,
+      "away_elo_prob": 0.5267963281,
+      "home_elo_post": 1582.0260057015,
+      "away_elo_post": 1738.6538074738,
+      "tournament_id": null,
+      "str_event_id": "20261231_fau_charlotte",
       "season": 2027
     },
     {
@@ -2035,27 +2056,6 @@
       "away_elo_post": 1523.5360205203,
       "tournament_id": null,
       "str_event_id": "20270101_gonzaga_cornell",
-      "season": 2027
-    },
-    {
-      "id": 401917388,
-      "datetime": "2027-01-01T02:00:00.000Z",
-      "neutral_site": 0,
-      "is_postseason": 0,
-      "home_team_name": "longbeachstate",
-      "home_team_id": 299,
-      "away_team_name": "ucirvine",
-      "away_team_id": 300,
-      "home_elo_pre": 1355.4002102504,
-      "away_elo_pre": 1757.6859783095,
-      "elo_diff": -302.2857680591,
-      "elo_spread": 10.0761922686,
-      "home_elo_prob": 0.2952442354,
-      "away_elo_prob": 0.7047557646,
-      "home_elo_post": 1350.0024459386,
-      "away_elo_post": 1763.0837426212,
-      "tournament_id": null,
-      "str_event_id": "20270101_longbeachstate_ucirvine",
       "season": 2027
     },
     {
@@ -32887,5 +32887,5 @@
       "season": 2027
     }
   ],
-  "lastupdated": "2026-12-25T03:21:50.581404"
+  "lastupdated": "2026-12-26T13:52:24.153643"
 }
