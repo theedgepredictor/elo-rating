@@ -57,17 +57,9 @@
       "lastupdated": "2026-12-25T21:30:00.000Z"
     },
     {
-      "id": 401873138,
-      "team_name": "vikings",
-      "rank": 8,
-      "elo_rating": 1642.2880230153,
-      "season": 2026,
-      "lastupdated": "2026-12-21T01:20:00.000Z"
-    },
-    {
       "id": 401873139,
       "team_name": "patriots",
-      "rank": 9,
+      "rank": 8,
       "elo_rating": 1625.6866850377,
       "season": 2026,
       "lastupdated": "2026-12-22T01:15:00.000Z"
@@ -75,10 +67,18 @@
     {
       "id": 401873143,
       "team_name": "rams",
-      "rank": 10,
+      "rank": 9,
       "elo_rating": 1621.134532102,
       "season": 2026,
       "lastupdated": "2026-12-26T01:15:00.000Z"
+    },
+    {
+      "id": 401873147,
+      "team_name": "vikings",
+      "rank": 10,
+      "elo_rating": 1599.4598255453,
+      "season": 2026,
+      "lastupdated": "2026-12-27T01:00:00.000Z"
     },
     {
       "id": 401873128,
@@ -89,20 +89,20 @@
       "lastupdated": "2026-12-20T18:00:00.000Z"
     },
     {
+      "id": 401873145,
+      "team_name": "bengals",
+      "rank": 12,
+      "elo_rating": 1596.557344908,
+      "season": 2026,
+      "lastupdated": "2026-12-26T21:30:00.000Z"
+    },
+    {
       "id": 401873139,
       "team_name": "chiefs",
-      "rank": 12,
+      "rank": 13,
       "elo_rating": 1596.099641326,
       "season": 2026,
       "lastupdated": "2026-12-22T01:15:00.000Z"
-    },
-    {
-      "id": 401873129,
-      "team_name": "bengals",
-      "rank": 13,
-      "elo_rating": 1569.9030370152,
-      "season": 2026,
-      "lastupdated": "2026-12-20T18:00:00.000Z"
     },
     {
       "id": 401873141,
@@ -145,18 +145,18 @@
       "lastupdated": "2026-12-20T18:00:00.000Z"
     },
     {
-      "id": 401873128,
-      "team_name": "ravens",
+      "id": 401873147,
+      "team_name": "commanders",
       "rank": 19,
-      "elo_rating": 1425.9570612622,
+      "elo_rating": 1451.7691925145,
       "season": 2026,
-      "lastupdated": "2026-12-20T18:00:00.000Z"
+      "lastupdated": "2026-12-27T01:00:00.000Z"
     },
     {
-      "id": 401873127,
-      "team_name": "commanders",
+      "id": 401873128,
+      "team_name": "ravens",
       "rank": 20,
-      "elo_rating": 1408.9409950446,
+      "elo_rating": 1425.9570612622,
       "season": 2026,
       "lastupdated": "2026-12-20T18:00:00.000Z"
     },
@@ -201,17 +201,9 @@
       "lastupdated": "2026-12-20T18:00:00.000Z"
     },
     {
-      "id": 401873131,
-      "team_name": "colts",
-      "rank": 26,
-      "elo_rating": 1336.7527986857,
-      "season": 2026,
-      "lastupdated": "2026-12-20T18:00:00.000Z"
-    },
-    {
       "id": 401873124,
       "team_name": "chargers",
-      "rank": 27,
+      "rank": 26,
       "elo_rating": 1326.8123894509,
       "season": 2026,
       "lastupdated": "2026-12-18T01:15:00.000Z"
@@ -219,10 +211,18 @@
     {
       "id": 401873137,
       "team_name": "raiders",
-      "rank": 28,
+      "rank": 27,
       "elo_rating": 1311.0345966366,
       "season": 2026,
       "lastupdated": "2026-12-20T21:25:00.000Z"
+    },
+    {
+      "id": 401873145,
+      "team_name": "colts",
+      "rank": 28,
+      "elo_rating": 1310.0984907928,
+      "season": 2026,
+      "lastupdated": "2026-12-26T21:30:00.000Z"
     },
     {
       "id": 401873140,
@@ -257,5 +257,5 @@
       "lastupdated": "2026-12-20T18:00:00.000Z"
     }
   ],
-  "lastupdated": "2026-12-26T15:28:10.923685"
+  "lastupdated": "2026-12-27T15:50:30.936031"
 }
