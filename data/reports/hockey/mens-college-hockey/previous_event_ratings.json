@@ -1,4 +1,55 @@
 {
-  "events": null,
-  "lastupdated": "2026-12-28T19:40:24.482577"
+  "events": [
+    {
+      "id": 401914316,
+      "datetime": "2026-12-29T00:00:00.000Z",
+      "neutral_site": 1,
+      "is_postseason": 0,
+      "home_team_name": "longislanduniversitylongislanduniversity",
+      "home_team_id": 110133,
+      "away_team_name": "armyblackknights",
+      "away_team_id": 349,
+      "home_elo_pre": 1444.9586948004,
+      "away_elo_pre": 1498.3981905517,
+      "elo_diff": -53.4394957514,
+      "elo_spread": 1.781316525,
+      "home_elo_prob": 0.4616228222,
+      "away_elo_prob": 0.5383771778,
+      "home_elo_post": 1452.6079939338,
+      "away_elo_post": 1490.7488914183,
+      "tournament_id": null,
+      "str_event_id": "20261229_longislanduniversitylongislanduniversity_armyblackknights",
+      "season": 2027,
+      "result": true,
+      "point_dif": -3,
+      "home_team_score": 4,
+      "away_team_score": 1
+    },
+    {
+      "id": 401912414,
+      "datetime": "2026-12-28T20:00:00.000Z",
+      "neutral_site": 1,
+      "is_postseason": 0,
+      "home_team_name": "stlawrencesaints",
+      "home_team_id": 2779,
+      "away_team_name": "ferrisstatebulldogs",
+      "away_team_id": 2222,
+      "home_elo_pre": 1391.4375038096,
+      "away_elo_pre": 1372.0768278443,
+      "elo_diff": 19.3606759653,
+      "elo_spread": -0.6453558655,
+      "home_elo_prob": 0.5139275224,
+      "away_elo_prob": 0.4860724776,
+      "home_elo_post": 1385.7413045904,
+      "away_elo_post": 1377.7730270635,
+      "tournament_id": null,
+      "str_event_id": "20261228_stlawrencesaints_ferrisstatebulldogs",
+      "season": 2027,
+      "result": false,
+      "point_dif": 2,
+      "home_team_score": 1,
+      "away_team_score": 3
+    }
+  ],
+  "lastupdated": "2026-12-29T16:55:24.462125"
 }
