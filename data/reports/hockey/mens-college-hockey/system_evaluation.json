@@ -1,40 +1,40 @@
 {
   "evaluations": {
     "ALL": {
-      "system_accuracy": 0.6284397852644038,
-      "system_precision": 0.6274099536691078,
-      "system_recall": 0.6881967213114754,
-      "system_f1": 0.6563990305683683,
-      "system_auc": 0.626502131276319,
-      "system_brier_score": 0.23262869272843037,
-      "system_log_loss": 0.657795346662524,
+      "system_accuracy": 0.6284711948941206,
+      "system_precision": 0.6274377942165433,
+      "system_recall": 0.6882222768625522,
+      "system_f1": 0.6564258911819888,
+      "system_auc": 0.6265338998206983,
+      "system_brier_score": 0.23262250097379403,
+      "system_log_loss": 0.6577825788786961,
       "system_score": 25.49,
-      "system_records": 23657,
-      "system_mse": 12.101217621022512,
-      "system_mae": 2.7828645382478583,
-      "system_mape": 4.95063011896922,
-      "system_r2": -0.03891225247744301,
-      "avg_number_of_games_played": 36.03322216631463,
-      "avg_points_per_game": 2.8050664364844873,
-      "home_win_percentage": 0.5164645313264804
+      "system_records": 23659,
+      "system_mse": 12.10312700625771,
+      "system_mae": 2.7830550308049062,
+      "system_mape": 4.950295432755761,
+      "system_r2": -0.03887648203116645,
+      "avg_number_of_games_played": 36.036294362935216,
+      "avg_points_per_game": 2.80511808230788,
+      "home_win_percentage": 0.5164567747174412
     },
     "2027": {
-      "system_accuracy": 0.6059405940594059,
-      "system_precision": 0.6290909090909091,
-      "system_recall": 0.6407407407407407,
-      "system_f1": 0.634862385321101,
-      "system_auc": 0.6033490937746258,
-      "system_brier_score": 0.23428167228607885,
-      "system_log_loss": 0.6611364672910919,
-      "system_score": 27.35,
-      "system_records": 505,
-      "system_mse": 10.428298431912816,
-      "system_mae": 2.615916580947381,
-      "system_mape": 3.8937621333723493,
-      "system_r2": -0.00655354059575064,
-      "avg_number_of_games_played": 16.29032258064516,
-      "avg_points_per_game": 2.9343257339662014,
-      "home_win_percentage": 0.5394190871369294
+      "system_accuracy": 0.6074950690335306,
+      "system_precision": 0.6304347826086957,
+      "system_recall": 0.6420664206642066,
+      "system_f1": 0.6361974405850092,
+      "system_auc": 0.6049315154168491,
+      "system_brier_score": 0.23398621531949756,
+      "system_log_loss": 0.6605274825990897,
+      "system_score": 27.37,
+      "system_records": 507,
+      "system_mse": 10.523998596918236,
+      "system_mae": 2.6254644297083303,
+      "system_mape": 3.8823132080212104,
+      "system_r2": -0.005156815229078848,
+      "avg_number_of_games_played": 16.35483870967742,
+      "avg_points_per_game": 2.935410296257445,
+      "home_win_percentage": 0.5392561983471075
     },
     "2026": {
       "system_accuracy": 0.6409523809523809,
@@ -73,5 +73,5 @@
       "home_win_percentage": 0.4943820224719101
     }
   },
-  "lastupdated": "2026-12-31T16:57:05.319329"
+  "lastupdated": "2027-01-01T17:03:40.118285"
 }
